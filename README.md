@@ -33,6 +33,11 @@ npm run build && npm start   # production: http://localhost:8787
 
 ## Getting data
 
+**Fastest: `./get-data.sh`** pulls ready-made data from a private Hugging Face dataset. Put the read-only token you were
+given in `.env` (`HF_TOKEN=hf_...`) and `pip install huggingface_hub`, then:
+`./get-data.sh NAS100-DK XAUUSD-HD` (1m history per symbol), `./get-data.sh history` (all 1m, ~7 GB) or
+`./get-data.sh ticks` (MT5 US100/XAUUSD ticks and Databento NQ order book, ~17 GB). Otherwise, download from the sources:
+
 Nothing is shipped; `data/` is created on first use and is git-ignored.
 
 - **Yahoo** (chart symbols): downloaded automatically by the app.
