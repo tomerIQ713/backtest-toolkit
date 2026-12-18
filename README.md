@@ -1,5 +1,8 @@
 # Backtest Terminal
 
+> **Using Claude Code?** Open this folder in Claude Code and say *"read SETUP_FOR_CLAUDE.md and set this up"*.
+> Hebrew quick guide: [SETUP_HE.md](SETUP_HE.md).
+
 Local TradingView-style charting and backtesting app: React + Lightweight Charts UI, a Node data/API layer on Yahoo Finance, and a Rust backtest engine with a Pine Script interpreter.
 
 ## Run

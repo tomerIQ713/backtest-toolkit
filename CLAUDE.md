@@ -1,5 +1,7 @@
 # CLAUDE.md — Trading Strategy Research & Engineering Rules
 
+Setup, data downloads and how to test a strategy in this repository: see `SETUP_FOR_CLAUDE.md`.
+
 ## 1. Mission
 
 Build a reliable, reproducible trading-strategy research system. The goal is not to find impressive backtests; it is to determine whether a clearly specified strategy has a real, robust, economically meaningful edge after realistic trading costs.
