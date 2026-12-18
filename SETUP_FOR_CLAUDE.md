@@ -39,8 +39,10 @@ Quick check: `curl -s "localhost:5173/api/bars?symbol=QQQ&tf=1D" | head -c 200` 
 Nothing is shipped. Yahoo symbols (SPY, QQQ, NDX, SPX, XAUUSD (= GC=F), ...) are downloaded by the app on demand, but
 Yahoo intraday history is short (5m/15m about 60 days, 1h about 2 years, daily about 5 years).
 
-For multi-year intraday research, get long 1m history (stored in `data/history/`). Fastest: the ready-made copy on
-Hugging Face, if the user has a token (`HF_TOKEN=hf_...` in `.env`; needs `pip install huggingface_hub`):
+For multi-year intraday research, get long 1m history (stored in `data/history/`) from the ready-made copy on Hugging
+Face FIRST. Do not backtest intraday strategies on Yahoo symbols, and do not start `npm run history` (hours per symbol)
+while `get-data.sh` can work. It needs `HF_TOKEN=hf_...` in `.env` (ask the user for it if missing) and
+`pip install huggingface_hub`:
 
 ```bash
 ./get-data.sh NAS100-DK       # one symbol in minutes; `./get-data.sh history` = all (~7 GB)

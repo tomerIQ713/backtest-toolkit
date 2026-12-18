@@ -210,7 +210,7 @@ async function load(sym: Sym, tf: Tf): Promise<Bar[]> {
   if (sym.id === 'VIX' || sym.id === 'VIX9D' || sym.id === 'VXN' || sym.id === 'GVZ') return cboeBars(sym.id, tf)
   if ('source' in sym) {
     const bars = await historyBars(sym.id, tf, sym.tz)
-    if (!bars) throw new BadRequest(`${sym.id} has no history yet: run \`npm run history ${sym.id}\``)
+    if (!bars) throw new BadRequest(`${sym.id} has no history yet: run \`./get-data.sh ${sym.id}\` (or the slow \`npm run history ${sym.id}\`)`)
     return bars.slice(-HISTORY_CAP)
   }
   const file = path.join(CACHE_DIR, `${sym.id}_${tf}.json`)
@@ -341,7 +341,7 @@ async function securityBars(raw: string, tf: string): Promise<Bar[]> {
   // 4h exists only for the long-history symbols, aggregated from their 1m rows like every other timeframe
   if (tf === '4h' && 'source' in sym) {
     const bars = await historyBars(sym.id, '4h', sym.tz)
-    if (!bars) throw new BadRequest(`${sym.id} has no history yet: run \`npm run history ${sym.id}\``)
+    if (!bars) throw new BadRequest(`${sym.id} has no history yet: run \`./get-data.sh ${sym.id}\` (or the slow \`npm run history ${sym.id}\`)`)
     return bars
   }
   if (!(tf in TIMEFRAMES)) throw new BadRequest(`request.security: timeframe ${tf} is not available`)

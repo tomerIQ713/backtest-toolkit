@@ -20,7 +20,8 @@ npm run build && npm start   # production: http://localhost:8787
 
 1. `npm install && npm run dev`, open http://localhost:5173, paste or import a `.pine` strategy in the Strategy Tester.
    Yahoo symbols (SPY, QQQ, NDX, SPX, gold...) work with no download.
-2. For years of intraday history, download it once (see **Getting data**).
+2. For years of intraday history, pull it from Hugging Face: `./get-data.sh NAS100-DK` (needs the token in `.env`, see
+   **Getting data**). Yahoo only has about 60 days of 5m/15m, so serious backtests use the long-history ids (`-DK`, `-HD`).
 3. From the command line (app running), with your file in `strategies/`:
    - `node research/run.mjs strategies/my_strategy.pine --symbols NAS100-DK --tfs 15m` (in-sample / out-of-sample split)
    - `node research/stress.mjs strategies/my_strategy.pine NAS100-DK 15m '{}'` (2x/3x costs, quarters, Monte Carlo)
