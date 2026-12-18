@@ -1,0 +1,24 @@
+{
+ "id": "EXAMPLE-01",
+ "family": "example",
+ "title": "FORMAT EXAMPLE ONLY - QQQ 1D: EMA 20/50 trend cross, ATR stop, 0.5% risk",
+ "mechanism": "Placeholder showing the card format. Not a researched hypothesis: replace it with your own. A real card states who is forced to trade, what creates the pattern, and why it would survive costs.",
+ "market": { "sym": "QQQ", "tf": "1D" },
+ "rules": {
+  "entry": "Long only, flat only, process_orders_on_close = false. At a daily close where EMA('Fast EMA') crosses above EMA('Slow EMA'), buy at the next bar's open.",
+  "exit": "Initial stop = signal close - 'ATR stop multiple' x ATR(14), fixed. Close the trade at the next open after a daily close where the fast EMA crosses below the slow EMA.",
+  "sizing": "qty = min(equity x 0.5% / (signal close - initial stop), equity x 10 / close)",
+  "filters": "none"
+ },
+ "inputs": [
+  { "title": "Fast EMA", "default": 20, "neighbourhood": [16, 24] },
+  { "title": "Slow EMA", "default": 50, "neighbourhood": [40, 60] },
+  { "title": "ATR stop multiple", "default": 2.0, "neighbourhood": [1.6, 2.4] }
+ ],
+ "expectedDiscoveryTrades": 15,
+ "prediction": "None: format example. It will fail the gate on trade count.",
+ "falsifiedIf": "Discovery PF < 1.3, control p >= 0.05, or < 70% of the 6 neighbours profitable.",
+ "novelty": "n/a (example)",
+ "round": 0,
+ "frozenAt": "2026-12-18T00:00:00"
+}

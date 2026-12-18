@@ -1,0 +1,28 @@
+//@version=5
+// EXAMPLE-01: FORMAT EXAMPLE ONLY - QQQ 1D EMA 20/50 trend cross, ATR stop, 0.5% risk.
+// Rules: long when the fast EMA crosses above the slow EMA (fill at the next open); fixed stop at
+// signal close - k x ATR(14); exit at the next open after the fast EMA crosses back below the slow EMA.
+// Size = 0.5% of equity at risk to the stop, capped at 10x leverage.
+strategy("EXAMPLE-01 EMA cross", overlay = true, process_orders_on_close = false, pyramiding = 0)
+
+fastLen = input.int(20, "Fast EMA")
+slowLen = input.int(50, "Slow EMA")
+atrMult = input.float(2.0, "ATR stop multiple")
+
+// every ta.* call at top level, on every bar (they keep state per call site)
+fast = ta.ema(close, fastLen)
+slow = ta.ema(close, slowLen)
+atr = ta.atr(14)
+up = ta.crossover(fast, slow)
+dn = ta.crossunder(fast, slow)
+
+var float stopPx = na
+if strategy.position_size == 0 and up and not na(atr)
+    stopPx := close - atrMult * atr
+    dist = close - stopPx
+    qty = math.min(strategy.equity * 0.005 / (dist * syminfo.pointvalue), strategy.equity * 10 / (close * syminfo.pointvalue))
+    strategy.entry("L", strategy.long, qty = qty)
+if strategy.position_size > 0 or up
+    strategy.exit("LX", "L", stop = stopPx)
+if strategy.position_size > 0 and dn
+    strategy.close("L")

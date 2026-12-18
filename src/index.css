@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* static: always emit the vars; the chart reads them via getComputedStyle */
+@theme static {
+  --color-bg: #131722;
+  --color-panel: #1e222d;
+  --color-border: #2a2e39;
+  --color-grid: #1e222d;
+  --color-hover: #2a2e39;
+  --color-text: #d1d4dc;
+  --color-muted: #787b86;
+  --color-accent: #2962ff;
+  --color-up: #089981;
+  --color-down: #f23645;
+  /* chart candles + volume; profit/loss text keeps --color-up/--color-down */
+  --color-candle-up: #089981;
+  --color-candle-down: #f23645;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Trebuchet MS", Roboto, Ubuntu, sans-serif;
+}
+
+[data-theme="light"] {
+  --color-bg: #ffffff;
+  --color-panel: #f8f9fd;
+  --color-border: #e0e3eb;
+  --color-grid: #f0f3fa;
+  --color-hover: #f0f3fa;
+  --color-text: #131722;
+  --color-muted: #6a6d78;
+}
+
+[data-theme="midnight"] {
+  --color-bg: #0b1426;
+  --color-panel: #101c33;
+  --color-border: #1c2a47;
+  --color-grid: #121f38;
+  --color-hover: #1a2744;
+  --color-text: #c9d4ea;
+  --color-muted: #7d8cab;
+  --color-accent: #3d7bff;
+}
+
+[data-theme="midnight-calm"] {
+  --color-bg: #13123a;
+  --color-panel: #1a1946;
+  --color-border: #2a2862;
+  --color-grid: #1b1a47;
+  --color-hover: #24235a;
+  --color-text: #e2e3f6;
+  --color-muted: #8d8fbd;
+  --color-accent: #5b9cf6;
+  --color-candle-up: #ffffff;
+  --color-candle-down: #5b9cf6;
+}
+
+[data-theme="arctic"] {
+  --color-bg: #f8f7fa;
+  --color-panel: #ffffff;
+  --color-border: #dde2ea;
+  --color-grid: #e9ecf2;
+  --color-hover: #eef1f6;
+  --color-text: #13304f;
+  --color-muted: #64748b;
+  --color-accent: #4a7fc1;
+  --color-candle-up: #4a7fc1;
+  --color-candle-down: #13304f;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+input,
+select,
+textarea {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 3px 6px;
+  color: inherit;
+}
